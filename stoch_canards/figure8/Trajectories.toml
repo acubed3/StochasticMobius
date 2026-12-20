@@ -1,0 +1,13 @@
+# Illustrative paths: the first replicas from the existing additive-noise scan.
+# Noise starts exactly on the periodic canard at the local interval entrance.
+models = ["RSJ", "ThetaNeuron", "G2"]
+omega = "0.20"
+ratio = 10.0
+npaths = 6
+nsave = 2001
+deterministic_samples = 2001
+dt = 0.0025 # maximum physical time step after the monitored interval
+precision_bits = 256
+validation_tol = 1e-7
+refinement_replicas = 6
+output_directory = "trajectories"

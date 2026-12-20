@@ -1,0 +1,6 @@
+# Preserve the generator snapshot hash on all platforms.
+*.jl -text
+*.csv -text
+*.toml -text
+*.py text eol=lf
+*.md text eol=lf

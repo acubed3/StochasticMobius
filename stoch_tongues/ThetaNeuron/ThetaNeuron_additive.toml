@@ -1,0 +1,53 @@
+# Theta neuron: f(phi,tau) = 1-cos(phi) + (1+cos(phi))*(B+A*cos(tau)).
+# Noise is additive in PHASE, not in the input current.
+# tau=omega*t; physical-time noise coefficient is sqrt(2*D).
+# run_maps.py supplies the frequency and noise intensity for each case.
+# Edit grid and solver settings here. Edit sweep values in run_maps.py.
+
+[system]
+name = "thetaneuron_additive"
+omega = 1.0
+a = "1 + B + A*cos(tau)"
+b = "B + A*cos(tau) - 1"
+c = 0.0
+
+# Original fine grid: 801 x 801 = 641601 points per case.
+# For a pilot map, change BOTH steps to 0.05 (81 x 81 points).
+# Use run_maps.py --smoke for a 2 x 2 test grid.
+[grid.A]
+min = 0.0
+max = 4.0
+step = 0.005
+
+[grid.B]
+min = 0.0
+max = 4.0
+step = 0.005
+
+[noise]
+# Only direct additive phase noise is active.
+# D is intensity, NOT amplitude. D=0 selects the Floquet reference.
+D = [0.05, 0.0, 0.0]
+envelopes = [1.0, 1.0, 1.0]
+
+[solver]
+# Same defaults as the original launchers.
+nperiods = 100
+burnin = 20
+nreplicas = 1
+dt = 0.01
+seed = 1234
+# For uncertainty estimates, increase nreplicas to 4 or more.
+# Leave phi0 absent for a seeded uniform initial phase.
+threaded = true
+progress = true
+abstol = 1e-10
+reltol = 1e-9
+ode_steps_per_period = 100
+floquet_tol = 1e-7
+
+[output]
+# Used only for a direct single-case Julia run.
+# run_maps.py assigns a separate prefix to each model and noise intensity.
+prefix = "results/thetaneuron_single_case"
+

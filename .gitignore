@@ -1,0 +1,20 @@
+# Generated datasets and diagnostics
+/RefactoredRuns/results/
+/RefactoredRuns/*/results/
+/RefactoredRuns/smoke_maps/
+/RefactoredRuns/figure3/data/
+/RefactoredRuns/figure3/validation/
+/trajectories/results/
+/Adler/observation_results/
+/fold_action/data/
+/fold_action/data_*/
+/canards/data/
+/canards/figure7/data/
+/stoch_canards/figure8/data/
+/stoch_canards/figure8/smoke_data/
+/stoch_canards/figure8/trajectories/
+
+# Local Python environments
+.venv/
+__pycache__/
+*.pyc

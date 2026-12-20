@@ -1,0 +1,46 @@
+# Only omega varies in this fixed-model experiment.
+# Other omega values must pass the canard and section checks; no retuning is done.
+omega = "0.2"
+
+[model]
+kind = "RSJ"
+A = "1.2"
+B = "0.387243643241288"
+
+[orbit]
+nsamples = 2001
+digits = 26
+precision_bits = 192
+shadow_tol = 0.3
+min_span = 0.5
+kappa_min = 0.2
+branch = "attracting"
+validation_tol = 1e-7
+kappa_cut = 0.25
+max_segment_action = 1.5
+
+[budget]
+tau_in = "1.3"
+tau_end = "3.5"
+tau_anchor = "4.3"
+tau_target = "2.5"
+noise_end = "2.1"
+radius = 0.15
+nsamples = 1001
+
+[noise]
+# D is derived from these fixed ratios times finite-omega D_path.
+# Noise is additive physical phase noise: sqrt(2D) dW_t.
+ratios = [0.01, 0.1, 1.0, 10.0]
+replicas = 400
+dt = 0.005
+nsave = 501
+# Export these paths; statistics and first exits use every replica.
+# Set saved_paths = replicas to export all trajectories.
+saved_paths = 12
+seed = 1234
+threaded = true
+progress = true
+
+[output]
+directory = "data/RSJ"

@@ -1,0 +1,35 @@
+# RSJ drift: B + A*cos(tau) - cos(phi).
+# Pure sine phase-noise channel: sqrt(2*0.01)*sin(phi) o dW.
+# tau = omega*t; D is the noise intensity in physical time.
+
+[system]
+name = "RSJ"
+A = 0.5
+B = 0.8
+omega = 0.2
+a = "B + A*cos(tau)"
+b = -1.0
+c = 0.0
+
+[noise]
+# Channel order: [1, cos(phi), sin(phi)]. Only one intensity is nonzero.
+D = [0.0, 0.0, 0.01]
+envelopes = [1.0, 1.0, 1.0]
+
+[solver]
+N = 10
+dt = 0.01
+nperiods = 20
+burnin = 0
+# Use a scalar, an N-element array, or "random" for seeded uniform phases.
+phi0 = 0.0
+seed = 1234
+parallel = true
+abstol = 1e-10
+reltol = 1e-9
+maxiters = 100000000
+
+[output]
+# Relative to this TOML.
+directory = "results"
+filename = "rsj_sine.csv"

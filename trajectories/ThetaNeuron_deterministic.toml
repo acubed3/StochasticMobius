@@ -1,0 +1,35 @@
+# Theta-neuron drift: 1-cos(phi) + (1+cos(phi))*(B+A*cos(tau)).
+# Deterministic reference: one trajectory with all noise channels disabled.
+# tau = omega*t; D is the noise intensity in physical time.
+
+[system]
+name = "ThetaNeuron"
+A = 0.6
+B = 0.3
+omega = 0.2
+a = "1 + B + A*cos(tau)"
+b = "B + A*cos(tau) - 1"
+c = 0.0
+
+[noise]
+# Channel order: [1, cos(phi), sin(phi)]. All intensities are zero.
+D = [0.0, 0.0, 0.0]
+envelopes = [1.0, 1.0, 1.0]
+
+[solver]
+N = 1
+dt = 0.01
+nperiods = 20
+burnin = 0
+# Use a scalar, an N-element array, or "random" for seeded uniform phases.
+phi0 = 0.0
+seed = 1234
+parallel = true
+abstol = 1e-10
+reltol = 1e-9
+maxiters = 100000000
+
+[output]
+# Relative to this TOML.
+directory = "results"
+filename = "thetaneuron_deterministic.csv"
