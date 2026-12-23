@@ -99,7 +99,7 @@ The grid uses $\delta=z(D^2/2)^{1/3}$. The initial phase is $\arcsin(1-\delta)$ 
 ```sh
 julia --project=. --threads=auto fold_action/FoldAction.jl --preset=full
 ```
-**Note: `\mathcal` does not work properly with MathJax here, in order to be sure with formulas, you can see `*.md` as code.
+**Note:** `\mathcal` does not work properly with MathJax here, in order to be sure with formulas, you can see `*.md` as code.
 
 Panels (a)–(b) compare optimal paths, noisy paths conditioned on $\mathcal{E}=\{y(1)\geq1\}$ and the normal-form limit. Panel (c) gives $`\mathcal{A}_{\mathcal{E}}`$ vs $\omega^{2/3}$ and panel (d) compares $`-D\log\Pr(\mathcal{E})/\mathcal{A}_{\mathcal{E}}`$ with unity for RSJ as $`D/(2\omega)`$ varies. Use `--preset=smoke` for a small test.
 
