@@ -100,7 +100,7 @@ The grid uses $\delta=z(D^2/2)^{1/3}$. The initial phase is $\arcsin(1-\delta)$ 
 julia --project=. --threads=auto fold_action/FoldAction.jl --preset=full
 ```
 
-Panels (a)–(b) compare optimal paths, noisy paths conditioned on $\mathcal{E}=\{y(1)\geq1\}$ and the normal-form limit. Panel (c) gives $\mathcal{A}_{\mathcal{E}}/\omega$ versus $\omega^{2/3}$. Panel (d) compares $-D\log\Pr(\mathcal{E})/\mathcal{A}_{\mathcal{E}}$ with unity for RSJ as $D/(2\omega)$ varies. Use `--preset=smoke` for a small test.
+Panels (a)–(b) compare optimal paths, noisy paths conditioned on $\mathcal{E}=\{y(1)\geq1\}$ and the normal-form limit. Panel (c) gives $`\mathcal{A}_{\mathcal{E}}`$ vs $\omega^{2/3}$ and panel (d) compares $`-D\log\Pr(\mathcal{E})/\mathcal{A}_{\mathcal{E}}`$ with unity for RSJ as $`D/(2\omega)`$ varies. Use `--preset=smoke` for a small test.
 
 ### Figure 7
 
@@ -111,7 +111,7 @@ julia --project=. --threads=auto canards/MobiusCanards.jl canards/G2.toml
 julia --project=. canards/figure7/CanardWindows.jl
 ```
 
-Panels (a)–(c) show the periodic canards and critical branches at $A=1.2$, $\omega=0.2$. Panels (d)–(f) compare `width_measured`, `width_predicted` and `width_wkb` versus $1/\omega$ for $\omega=0.20,0.18,0.16,0.14$. Preserve the quoted decimal parameters in the TOML files. The window sweep resumes from completed rows.
+Panels (a)–(c) show the periodic canards and critical branches at $A=1.2$, $\omega=0.2$. Panels (d)–(f) compare `width_measured`, `width_predicted` and `width_wkb` versus $1/\omega$ for $\omega=0.20,0.18,0.16,0.14$. eserve the quoted decimal parameters in the TOML files. The window sweep resumes from completed rows.
 
 ### Figure 8
 
